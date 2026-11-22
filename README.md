@@ -7,17 +7,18 @@ See the [Project 02 instructions](https://data385.github.io/project/proj02_whole
 ## 1. Problem statement
 
 _Who has the problem, what decision or need it involves, why it matters, and what you expect to find._
+I believe there is an decrease of intelligence or common sense around the "NEW GENERATIONS' of youth(Teens, and young adults). I believe this is due to a lack of "consequences" upon the decision taken behind the wheel of a motorvehicle, in this time specifically, the lack of concequences when riding mototcycles.
 
 
 ## 2. Research question
 
 _A clear association between a response and at least one predictor variable._
-
+I would like to see if there is a relation between the safety features of motorcycles, and the decrement of intelligence/common sense.
 
 ## 3. Data acquisition
 
 _In 1-2 sentences, describe the data you intend to collect and how you will get it._
-
+I I am thinking on gathering data of traffic incidents that might have ended up to be the motorcyclists fault, but no fatalities where present. I think I need to compare years where the motorcycles had no rider assistance, and when they started to be implemented and check against education data from the same bracket of years.
 
 ### a. Confirm viability
 
