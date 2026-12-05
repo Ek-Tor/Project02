@@ -1,0 +1,36 @@
+project:
+  type: website
+  output-dir: docs
+  
+website:
+  title: "385WebSite"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - href: p2Research.qmd
+        text: Research
+      - href: p2Conclusion.qmd
+        text: Conclusion
+      
+        
+    sidebar:
+    style: "docked"
+    search: true
+    contents:
+      - index.qmd
+      - p2Research.qmd
+      - section: "Assignments"
+        contents:
+        - p2Research.qmd
+         
+format:
+  html:
+    theme:
+      - pulse
+      - brand
+    css: styles.css
+    toc: true
+
+
+
