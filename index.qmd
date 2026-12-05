@@ -1,5 +1,6 @@
 ---
-title: "LAw Of the Strong"
+title: "Law Of the Strong"
+author: "Aripez Hector"
 format: html
 ---
 
