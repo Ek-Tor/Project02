@@ -1,9 +1,27 @@
 ---
-title: "Law Of the Strong"
+title: "Consecuences"
 author: "Aripez Hector"
-format: html
+format:
+  html:
+    echo: true
+  pdf:
+    echo: false
+execute:
+  warning: false
+  message: false
 ---
 
-Web Site example.
 
+It seems that as more individuals transition into young adulthood, there is a decreasing ability to consider the consequences of their actions, or alternatively, the consequences of failing to act in situations of importance.
 
+Building on this idea of a lack of consequences, this research was developed around the hypothesis that, as a result of this lack of accountability, more individuals may be developing fewer of the qualities that define a person as capable or, in other words, competent. This lack of consequences, which can also be observed in parenting approaches such as "gentle parenting," may also be reflected in the automotive industry, particularly in motorcycles.
+
+The theory behind this research is that, due to the technological assistance systems implemented in motorcycles over the years, individuals with limited knowledge or riding experience have become more likely to operate motorcycles that exceed their actual abilities as riders.
+
+While this may be beneficial for manufacturers, I have the impression that it does not necessarily benefit the general population. Although this may sound somewhat harsh, individuals who find themselves in difficult situations after losing control of their motorcycles may avoid crashing or suffering injuries thanks to these assistance systems. As a result, riders may develop a sense of confidence and continue progressing as motorcyclists without fully understanding the limits of their abilities.
+
+Once again, this may be beneficial for manufacturers because it increases sales. However, I question whether it benefits society as a whole. In previous decades, inexperienced riders were more likely to experience serious consequences from their mistakes. Even something as simple as hitting a pothole could potentially result in an accident that drastically changed their lives.
+
+I believe this situation can be summarized as follows: because inexperienced riders may no longer crash or get injured as frequently as they might have in the past, they may develop a false sense of confidence in their ability to control a motorcycle. In reality, without these assistance systems, they might have already experienced the consequences of their lack of skill or experience.
+
+I would also like to connect this idea to education, as I believe there may be a relationship between these two subjects. The argument is that because young motorcycle riders may be less likely to lose their lives in accidents than riders in previous decades, they have a greater opportunity to continue their education and attend school. However, if these individuals have not developed strong critical-thinking or problem-solving abilities, they may struggle academically and receive lower grades. Consequently, this could potentially lower the average academic performance of educational institutions.

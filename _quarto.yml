@@ -8,9 +8,9 @@ website:
     left:
       - href: index.qmd
         text: Home
-      - href: p2Research.qmd
+      - href: data_management.qmd
         text: Research
-      - href: p2Conclusion.qmd
+      - href: report.qmd
         text: Conclusion
       
         
@@ -19,13 +19,22 @@ website:
     search: true
     contents:
       - index.qmd
-      - p2Research.qmd
+      - data_management.qmd
       - section: "Assignments"
         contents:
-        - p2Research.qmd
+        - data_management.qmd
          
 format:
   html:
+    execute:
+      echo: false
+      warning: false
+      message: false
+  pdf:
+    execute:
+      echo: true
+      warning: false
+      message: false
     theme:
       - pulse
       - brand
