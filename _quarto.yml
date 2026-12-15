@@ -1,9 +1,10 @@
 project:
   type: website
-  output-dir: docs
+  output-dir: docs/
   
 website:
   title: "385WebSite"
+  
   navbar:
     left:
       - href: index.qmd
@@ -11,30 +12,22 @@ website:
       - href: data_management.qmd
         text: Research
       - href: report.qmd
-        text: Conclusion
+        text: report
       
         
     sidebar:
-    style: "docked"
-    search: true
-    contents:
-      - index.qmd
-      - data_management.qmd
-      - section: "Assignments"
-        contents:
+      style: "docked"
+      search: true
+      contents:
+        - index.qmd
         - data_management.qmd
+        - section: "Assignments"
+          contents:
+          - data_management.qmd
          
 format:
   html:
-    execute:
-      echo: false
-      warning: false
-      message: false
-  pdf:
-    execute:
-      echo: true
-      warning: false
-      message: false
+    
     theme:
       - pulse
       - brand
