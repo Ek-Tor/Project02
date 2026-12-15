@@ -27,6 +27,7 @@ emoto_combined <- bind_rows(
   emoto2024 %>% mutate(Year = "2024"))
 ```
 ```{r}
+#| echo: false
 emoto_plot <- emoto_combined %>%
   select(`Initial Point of Impact`, Year, Number) 
 

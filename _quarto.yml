@@ -12,7 +12,7 @@ website:
       - href: data_management.qmd
         text: Research
       - href: report.qmd
-        text: report
+        text: Report
       
         
     sidebar:
