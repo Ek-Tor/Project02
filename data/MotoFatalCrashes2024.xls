@@ -1,0 +1,11 @@
+	Crash Type						
+	Single--Vehicle Crashes		Multiple--Vehicle Crashes		Total		
+Initial Point of Impact	Number	Percent	Number1	Percent1	Number2	Percent2	
+
+Front	1107	49.2	3005	73.0	4112	64.6	
+Left Side	80	3.6	259	6.3	339	5.3	
+Right Side	116	5.2	184	4.5	300	4.7	
+Rear	7	0.3	265	6.4	272	4.3	
+Non--Collision	613	27.3	250	6.1	863	13.6	
+Other/Unknown	326	14.5	154	3.7	480	7.5	
+Total	2249	100.0	4117	100.0	6366	100.0	
