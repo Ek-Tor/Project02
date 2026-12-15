@@ -1,13 +1,6 @@
 ---
 title: "Research"
-format:
-  html:
-    echo: true
-  pdf:
-    echo: false
-execute:
-  warning: false
-  message: false
+format: html
 ---
 
 ```{r}
