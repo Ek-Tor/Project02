@@ -1,0 +1,73 @@
+---
+title: "Research"
+format:
+  html:
+    echo: true
+  pdf:
+    echo: false
+execute:
+  warning: false
+  message: false
+---
+
+```{r}
+library(tidyverse)
+library(readxl)
+library(rvest)
+library(readr)
+library(ggpubr)
+library(gtsummary)
+
+```
+We started the research by finding out the current amount of riders that have been involved in accidents,this is being compared tot he amount of riding experience.
+```{r}
+emoto1 <- read_csv("data/MotorBike_Accident_Severity_Analysis.csv")
+emoto2024 <- read_delim("data/MotoFatalCrashes2024.xls",delim = "\t",
+  skip = 2)
+emoto1995 <- read_delim("data/MotoFatalCrashes1995.xls",delim = "\t",
+  skip = 2)
+```
+
+
+```{r}
+#| include: false
+glimpse(emoto1)
+```
+```{r}
+#| include: false
+glimpse(emoto1995)
+```
+```{r}
+#| include: false
+glimpse(emoto2024)
+```
+```{r}
+names(emoto1)
+names(emoto1995)
+names(emoto2024)
+```
+```{r}
+emoto1 %>%
+  summarise(across(everything(), ~ sum(is.na(.))
+    )
+  )
+emoto1_clean <- emoto1 %>%
+  filter(!is.na(Accident_Severity),
+         !is.na(Riding_Experience),
+         !is.na(Biker_Age)) %>%
+  mutate(Accident_Severity = as.factor(Accident_Severity))
+
+glimpse(emoto1_clean)
+```
+```{r}
+emoto_combined <- bind_rows(
+  emoto1995 %>% mutate(Year = 1995),
+  emoto2024 %>% mutate(Year = 2024)
+)
+
+emoto_historical <- emoto_combined %>%
+  select(Year,`Initial Point of Impact`,Number) %>%
+  mutate(Year = as.factor(Year))
+
+glimpse(emoto_historical)
+```

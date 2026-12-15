@@ -1,0 +1,175 @@
+---
+title: "Conclusion"
+format:
+  html:
+    echo: true
+  pdf:
+    echo: false
+execute:
+  warning: false
+  message: false
+---
+
+
+```{r}
+library(tidyverse)
+library(readxl)
+library(rvest)
+library(readr)
+library(ggpubr)
+library(gtsummary)
+
+```
+```{r}
+emoto1 <- read_csv("data/MotorBike_Accident_Severity_Analysis.csv")
+emoto2024 <- read_delim("data/MotoFatalCrashes2024.xls",delim = "\t",
+  skip = 2)
+emoto1995 <- read_delim("data/MotoFatalCrashes1995.xls",delim = "\t",
+  skip = 2)
+```
+```{r}
+#| include: false
+emoto1_fix <- read_csv(
+  here::here("data/MotorBike_Accident_Severity_Analysis.csv")) %>%
+  janitor::clean_names() %>%
+  filter(biker_occupation == "Student",
+    riding_experience <= 2 , biker_age <=25 ) %>%
+  select(biker_age,riding_experience,biker_occupation,accident_severity)
+
+emoto1_fix
+```
+
+
+```{r}
+ggplot(
+  emoto1_fix,
+  aes(
+    x = factor(riding_experience),
+    fill = accident_severity
+  )
+) +
+  geom_bar() +
+  facet_wrap(~ accident_severity) +
+  scale_fill_manual(values = c(
+    "Moderate Accident" = "#00AFBB",
+    "Severe Accident" = "#E7B800",
+    "No Accident" = "#9B59B6")) +
+  labs( subtitle = "2025",
+    x = "Years of Riding Experience",
+    y = "Number of Student Riders"
+  ) +
+  theme_minimal() +
+  theme(legend.position = "none")
+
+```
+From the result we were able to find that
+
+
+
+```{r}
+
+emoto_combined <- bind_rows(
+  emoto1995 %>% mutate(Year = "1995"),
+  emoto2024 %>% mutate(Year = "2024"))
+
+emoto_plot <- emoto_combined %>%
+  select(`Initial Point of Impact`, Year, Number) 
+
+ggplot(emoto_plot,
+       aes(x = Number,
+           y = `Initial Point of Impact`,
+           fill = Year)) +
+  geom_col(position = "dodge", width = 0.7) +
+  geom_text(aes(label = Number),
+    position = position_dodge(width = 0.7),
+    hjust = -0.2,
+    size = 3.5) +
+  scale_fill_manual(values = c("1995" = "#4C78A8",
+                               "2024" = "#E45756")) +
+  labs(subtitle = "1995 vs 2024",
+    x = "Number of Collisions",
+    y = "Initial Point of Impact",
+    fill = "Year" ) +
+  theme_minimal() +
+  theme(plot.title = element_text(face = "bold"),) +
+  expand_limits(x = max(emoto_plot$Number, na.rm = TRUE) * 1.15)
+
+
+```
+The graph shows us a possible relation, from having a big increase of the amount of motorcycle riders that are involved in accidents from 1995 to 2024.
+
+```{r}
+emoto_plot <- bind_rows(emoto1995 %>% mutate(Year = 1995),
+                        emoto2024 %>% mutate(Year = 2024)) %>%
+  select(Year, `Initial Point of Impact`, Number)
+
+ggplot(emoto_plot,
+       aes(x = Year, y = Number,
+           color = `Initial Point of Impact`)) +
+  geom_point(size = 3) +
+  geom_line(aes(group = `Initial Point of Impact`),
+            linewidth = 0.8) +
+  geom_smooth(aes(group = 1),
+    method = "lm",
+    color = "black",
+    se = TRUE,
+    linewidth = 1) +
+  scale_x_continuous(breaks = c(1995, 2024)) +
+  labs(
+    title = "Increase in Accidents Between 1995 and 2024",
+    x = "Year",
+    y = "Number of Accidents",
+    color = "Point of Impact") +
+  theme_minimal() +
+  theme(legend.position = "right")
+```
+Here is another graph showing another comparison of the kind of accients and the difference between 1995 and 2024.
+
+
+
+```{r}
+
+```
+
+
+```{r}
+
+```
+
+```{r}
+
+```
+Since the implementation of riding assistance systems for motorcycle riders, this research has found that the use of these modes of transportation has increased.
+
+Due to the growing number of users and the increasing preference for motorcycles over other vehicles, such as cars, or even public transportation, an exponential increase in the preference for motorcycles has been observed.
+
+Although there is an extremely large time gap of nearly thirty years between the data points, the data can still be used to support and validate the findings.
+
+
+
+
+
+
+
+
+## Sources:
+motorcycle crashses datasets
+
+Uploaded
+17 Jun 2025
+MotorBike_Accident_Severity_Analysis.csv
+https://data.mendeley.com/datasets/rm8t8kmhpj/3/files/23815db0-6fb8-4a0a-9ff1-c9326714b7a1
+
+Motorcycles Involved in Fatal Crashes by Initial Point of Impact and Crash Type - State : USA, Year : 1995&&2024
+https://www-fars.nhtsa.dot.gov/Vehicles/VehiclesMotorcycles.aspx
+
+## Safety implementations
+https://global.honda/en/tech/Tech_Views_Vol2_Advanced_Brake_System/
+
+https://global.honda/en/tech/innovation/technology/motorcycle/tech-views/vol02_cbs/
+
+https://www.cycleworld.com/sport-rider/bosch-introduces-motorcycle-stability-control/
+
+
+## AI Disclosure
+Translation
