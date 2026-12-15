@@ -1,6 +1,6 @@
 # Project 02 Proposal: <your project title>
 
-**Team members:** <name(s)>
+**Team members:** <Hector A.>
 
 See the [Project 02 instructions](https://data385.github.io/project/proj02_wholegame.html) for what goes in each section. Bullet points are great. Put any images in an `img/` folder.
 
@@ -28,6 +28,7 @@ No data yet.
 
 **https://data.ca.gov/search?query=tests+scores&offset=0**
 **https://losangelespersonalinjury.attorney/blog/california-motorcycle-accident-statistics**
+**https://www.bts.gov/content/motorcycle-rider-safety-data**
 
 
 ### b. Variables of interest
