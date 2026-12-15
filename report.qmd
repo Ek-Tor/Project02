@@ -1,5 +1,5 @@
 ---
-title: "Conclusion"
+title: "Analysis"
 format: html
     
 ---
@@ -21,6 +21,56 @@ emoto2024 <- read_delim("data/MotoFatalCrashes2024.xls",delim = "\t",
 emoto1995 <- read_delim("data/MotoFatalCrashes1995.xls",delim = "\t",
   skip = 2)
 ```
+
+
+```{r}
+#| include: false
+glimpse(emoto1)
+```
+```{r}
+#| include: false
+glimpse(emoto1995)
+```
+```{r}
+#| include: false
+glimpse(emoto2024)
+```
+```{r}
+names(emoto1)
+names(emoto1995)
+names(emoto2024)
+```
+```{r}
+emoto1_fix <- read_csv(
+  here::here("data/MotorBike_Accident_Severity_Analysis.csv")) %>%
+  janitor::clean_names() %>%
+  filter(biker_occupation == "Student",
+    riding_experience > 1 , biker_age > 25 ) %>%
+  select(biker_age,riding_experience,biker_occupation,accident_severity)
+
+emoto1_fix
+```
+
+```{r}
+ggplot(
+  emoto1_fix,
+  aes(x = factor(riding_experience),
+      fill = accident_severity)) +
+  geom_bar() +
+  facet_wrap(~ accident_severity) +
+  scale_fill_manual(values = c(
+    "Moderate Accident" = "#00AFBB",
+    "Severe Accident" = "#E7B800",
+    "No Accident" = "#9B59B6")) +
+  labs( subtitle = "2025",
+        x = "Years of Riding Experience",
+        y = "Number of Riders") +
+  theme_minimal() +
+  theme(legend.position = "none")
+
+```
+
+
 ```{r}
 #| include: false
 emoto1_fix <- read_csv(
@@ -35,13 +85,23 @@ emoto1_fix
 
 
 ```{r}
+emoto1 %>%
+  summarise(across(everything(), ~ sum(is.na(.))))
+emoto1_clean <- emoto1 %>%
+  filter(!is.na(Accident_Severity),
+         !is.na(Riding_Experience),
+         !is.na(Biker_Age)) %>%
+  mutate(Accident_Severity = as.factor(Accident_Severity))
+
+glimpse(emoto1_clean)
+```
+
+
+```{r}
 ggplot(
   emoto1_fix,
-  aes(
-    x = factor(riding_experience),
-    fill = accident_severity
-  )
-) +
+  aes(x = factor(riding_experience),
+      fill = accident_severity)) +
   geom_bar() +
   facet_wrap(~ accident_severity) +
   scale_fill_manual(values = c(
@@ -49,16 +109,29 @@ ggplot(
     "Severe Accident" = "#E7B800",
     "No Accident" = "#9B59B6")) +
   labs( subtitle = "2025",
-    x = "Years of Riding Experience",
-    y = "Number of Student Riders"
-  ) +
+        x = "Years of Riding Experience",
+        y = "Number of Student Riders") +
   theme_minimal() +
   theme(legend.position = "none")
 
 ```
+
+
 From the result we were able to find that
 
 
+```{r}
+emoto_combined <- bind_rows(
+  emoto1995 %>% mutate(Year = 1995),
+  emoto2024 %>% mutate(Year = 2024)
+)
+
+emoto_historical <- emoto_combined %>%
+  select(Year,`Initial Point of Impact`,Number) %>%
+  mutate(Year = as.factor(Year))
+
+glimpse(emoto_historical)
+```
 
 ```{r}
 
@@ -145,25 +218,3 @@ Although there is an extremely large time gap of nearly thirty years between the
 
 
 
-
-## Sources:
-motorcycle crashses datasets
-
-Uploaded
-17 Jun 2025
-MotorBike_Accident_Severity_Analysis.csv
-https://data.mendeley.com/datasets/rm8t8kmhpj/3/files/23815db0-6fb8-4a0a-9ff1-c9326714b7a1
-
-Motorcycles Involved in Fatal Crashes by Initial Point of Impact and Crash Type - State : USA, Year : 1995&&2024
-https://www-fars.nhtsa.dot.gov/Vehicles/VehiclesMotorcycles.aspx
-
-## Safety implementations
-https://global.honda/en/tech/Tech_Views_Vol2_Advanced_Brake_System/
-
-https://global.honda/en/tech/innovation/technology/motorcycle/tech-views/vol02_cbs/
-
-https://www.cycleworld.com/sport-rider/bosch-introduces-motorcycle-stability-control/
-
-
-## AI Disclosure
-Translation

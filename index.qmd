@@ -1,20 +1,91 @@
 ---
-title: "Consecuences"
-author: "Aripez Hector"
+title: ""
 format: html
 ---
 
 
-It seems that as more individuals transition into young adulthood, there is a decreasing ability to consider the consequences of their actions, or alternatively, the consequences of failing to act in situations of importance.
+## Problem Statement
+Without these rider assistance/safety features, the rider might have already experienced consequences of their lack of skill or experience.
 
-Building on this idea of a lack of consequences, this research was developed around the hypothesis that, as a result of this lack of accountability, more individuals may be developing fewer of the qualities that define a person as capable or, in other words, competent. This lack of consequences, which can also be observed in parenting approaches such as "gentle parenting," may also be reflected in the automotive industry, particularly in motorcycles.
+## Research Question
 
-The theory behind this research is that, due to the technological assistance systems implemented in motorcycles over the years, individuals with limited knowledge or riding experience have become more likely to operate motorcycles that exceed their actual abilities as riders.
+How has the implementation and improvements of safety features on motorcycles impacted the education system?
 
-While this may be beneficial for manufacturers, I have the impression that it does not necessarily benefit the general population. Although this may sound somewhat harsh, individuals who find themselves in difficult situations after losing control of their motorcycles may avoid crashing or suffering injuries thanks to these assistance systems. As a result, riders may develop a sense of confidence and continue progressing as motorcyclists without fully understanding the limits of their abilities.
 
-Once again, this may be beneficial for manufacturers because it increases sales. However, I question whether it benefits society as a whole. In previous decades, inexperienced riders were more likely to experience serious consequences from their mistakes. Even something as simple as hitting a pothole could potentially result in an accident that drastically changed their lives.
+## Comparison 1995 (PRE-Safety features) adn 2024(most recent data)
 
-I believe this situation can be summarized as follows: because inexperienced riders may no longer crash or get injured as frequently as they might have in the past, they may develop a false sense of confidence in their ability to control a motorcycle. In reality, without these assistance systems, they might have already experienced the consequences of their lack of skill or experience.
+```{r}
+#| include: false
 
-I would also like to connect this idea to education, as I believe there may be a relationship between these two subjects. The argument is that because young motorcycle riders may be less likely to lose their lives in accidents than riders in previous decades, they have a greater opportunity to continue their education and attend school. However, if these individuals have not developed strong critical-thinking or problem-solving abilities, they may struggle academically and receive lower grades. Consequently, this could potentially lower the average academic performance of educational institutions.
+library(tidyverse)
+emoto2024 <- read_delim("data/MotoFatalCrashes2024.xls",delim = "\t",
+  skip = 2)
+emoto1995 <- read_delim("data/MotoFatalCrashes1995.xls",delim = "\t",
+  skip = 2)
+emoto_combined <- bind_rows(
+  emoto1995 %>% mutate(Year = "1995"),
+  emoto2024 %>% mutate(Year = "2024"))
+```
+```{r}
+emoto_plot <- emoto_combined %>%
+  select(`Initial Point of Impact`, Year, Number) 
+
+ggplot(emoto_plot,
+       aes(x = Number,
+           y = `Initial Point of Impact`,
+           fill = Year)) +
+  geom_col(position = "dodge", width = 0.7) +
+  geom_text(aes(label = Number),
+    position = position_dodge(width = 0.7),
+    hjust = -0.2,
+    size = 3.5) +
+  scale_fill_manual(values = c("1995" = "#4C78A8",
+                               "2024" = "#E45756")) +
+  labs(subtitle = "1995 vs 2024",
+    x = "Number of Collisions",
+    y = "Initial Point of Impact",
+    fill = "Year" ) +
+  theme_minimal() +
+  theme(plot.title = element_text(face = "bold"),) +
+  expand_limits(x = max(emoto_plot$Number, na.rm = TRUE) * 1.15)
+
+
+```
+
+
+## Results
+
+There is a huge increase of motorcycle accidents from 1995 to 2024, while age and
+
+# Recommendations
+
+There is the need for more data and finding of relations with the Education system. In the future, maybe available tue purchase of specific datasets that relate more to the research question.
+
+## Limitations
+
+Data set resources.
+Undefined relation with Education System.
+Not defined location.
+
+
+# Sources:
+Motorcycle data-sets
+
+Uploaded
+17 Jun 2025
+MotorBike_Accident_Severity_Analysis.csv
+https://data.mendeley.com/datasets/rm8t8kmhpj/3/files/23815db0-6fb8-4a0a-9ff1-c9326714b7a1
+
+Motorcycles Involved in Fatal Crashes by Initial Point of Impact and Crash Type - State : USA, Year : 1995&&2024
+https://www-fars.nhtsa.dot.gov/Vehicles/VehiclesMotorcycles.aspx
+
+# Safety implementations
+https://global.honda/en/tech/Tech_Views_Vol2_Advanced_Brake_System/
+
+https://global.honda/en/tech/innovation/technology/motorcycle/tech-views/vol02_cbs/
+
+https://www.cycleworld.com/sport-rider/bosch-introduces-motorcycle-stability-control/
+
+
+# AI Disclosure
+Translation
