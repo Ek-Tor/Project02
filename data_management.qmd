@@ -1,13 +1,25 @@
 ---
 title: "Research"
 format: html
+execute:
+  message: false
+  warning: false
 ---
 
+## Overview
+ Data acquisitions and preparation of such for development of research question.
+
+## libraries
 ```{r}
 #| include: false
 library(tidyverse)
 ```
-We started the research by finding out the current amount of riders that have been involved in accidents,this is being compared tot he amount of riding experience.
+
+## Data acquired.
+This research uses tree data sets from a variety of sources. 
+data.mendeley.com and www-fars.nhtsa.dot.gov
+
+## Data Import
 ```{r}
 #| include: false
 
@@ -18,7 +30,7 @@ emoto1995 <- read_delim("data/MotoFatalCrashes1995.xls",delim = "\t",
   skip = 2)
 ```
 
-
+## Data 
 ```{r}
 
 glimpse(emoto1)
@@ -65,3 +77,4 @@ emoto_historical <- emoto_combined %>%
 
 glimpse(emoto_historical)
 ```
+From the tree data sees we imported and inspected, we can find the names for our response variables and explanatory variables. Four our first graph, we are trying to find the differences of the amount of experience and the kind of accident, for pur other graphs,we are trying to compare the 1995 datase to the 2024.

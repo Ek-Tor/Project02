@@ -1,6 +1,14 @@
 ---
 title: ""
-format: html
+author: "Hector A."
+format:
+  pdf:
+    echo: false
+  html:
+    echo: true
+execute:
+  message: false
+  warning: false
 ---
 
 
@@ -12,7 +20,7 @@ Without these rider assistance/safety features, the rider might have already exp
 How has the implementation and improvements of safety features on motorcycles impacted the education system?
 
 
-## Comparison 1995 (PRE-Safety features) adn 2024(most recent data)
+## Comparison 1995 (PRE-Safety features) and 2024(most recent data)
 
 ```{r}
 #| include: false
@@ -56,17 +64,21 @@ ggplot(emoto_plot,
 
 ## Results
 
-There is a huge increase of motorcycle accidents from 1995 to 2024, while age and
+There is a huge increase of motorcycle accidents from 1995 to 2024, while age and due to the growing number of users and the increasing preference for motorcycles over other vehicles, such as cars, or even public transportation, an exponential increase in the preference for motorcycles has been observed.
+
+Although there is an extremely large time gap of nearly thirty years between the data points, the data can still be used to support and validate the findings.
+
+This Does not support or supports the relation of Driver assitance and increase of accident, nor aids in the conclusion that more riders are on the streets for the same reason.
 
 # Recommendations
 
-There is the need for more data and finding of relations with the Education system. In the future, maybe available tue purchase of specific datasets that relate more to the research question.
+There is the need for more data and finding of relations with the Education system. In the future, maybe available through purchase of specific data sets that relate more to the research question.
 
 ## Limitations
 
-Data set resources.
+limitations included Data set resources.
 Undefined relation with Education System.
-Not defined location.
+Not defined the location from data set and single year from extensive data set.
 
 
 # Sources:

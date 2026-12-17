@@ -3,7 +3,7 @@ project:
   output-dir: docs/
   
 website:
-  title: "385WebSite"
+  title: "Proj2"
   
   navbar:
     left:
@@ -26,13 +26,17 @@ website:
           - data_management.qmd
          
 format:
-  html:
+   pdf:
+    echo: false
+   html:
+    echo: true
     
     theme:
       - pulse
       - brand
     css: styles.css
     toc: true
+    code-fold: true
 
 
 
